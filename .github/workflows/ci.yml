@@ -1,0 +1,42 @@
+﻿name: CI Build & Deploy (Simulated)
+
+on:
+  push:
+    branches:
+      - "dev/**"
+      - "release/**"
+      - "hotfix/**"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies (if package.json exists)
+        shell: bash
+        run: |
+          if [ -f "package.json" ]; then
+            npm install
+          else
+            echo "No package.json, skipping npm install"
+          fi
+
+      - name: Build artifact
+        shell: bash
+        run: |
+          mkdir -p build
+          echo "Simulated build for " > build/output.txt
+          cp *.js build/ 2>/dev/null || true
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-artifact
+          path: build
