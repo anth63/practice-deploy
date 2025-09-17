@@ -1,1 +1,1 @@
-﻿console.log('Order Summary Fixed');
+﻿console.log('Release 18.0.0 Build Ready');
